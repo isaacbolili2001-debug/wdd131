@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/drc.css">
+    <script src="scripts/drc.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img type="img/svg+xml" src="images/drc-logo.svg" alt="drc logo">
+            <h1>Explore DRC</h1>
+        </div>
+
+        <button id="menu" aria-label="Toggle Navition"></button>
+
+        <nav class="navigation">
+            <a href="#">Home</a>
+            <a href="#">Home</a>
+            <a href="#">Home</a>
+            <a href="#">Home</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <img src="images/congo.webp" alt="Illustrated view of Kinshasa beside the Congo River" fetchpriority="high">
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <p class="eyebrow">THE HEART OF CENTRAL AFRICA</p>
+                <h1>Discover the <span>Democratic Republic of the Congo</span></h1>
+                <p class="hero-copy">A land of vibrant cultures, remarkable landscapes, and stories waiting to be
+                    explored.</p>
+                <a class="button button-yellow" href="explore.html">Explore the country <span
+                        aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-tag">🇨🇩 <span>62+ million hectares of rainforest</span></div>
+        </section>
+        <section class="stats-grid" aria-label="Country facts">
+            <article class="stat-card"><span class="stat-icon">⌖</span>
+                <div>
+                    <p>Capital city</p><strong>Kinshasa</strong>
+                </div>
+            </article>
+            <article class="stat-card"><span class="stat-icon">◈</span>
+                <div>
+                    <p>Land area</p><strong>2.34 million km²</strong>
+                </div>
+            </article>
+            <article class="stat-card"><span class="stat-icon">◎</span>
+                <div>
+                    <p>Official language</p><strong>French</strong>
+                </div>
+            </article>
+            <article class="stat-card"><span class="stat-icon">✦</span>
+                <div>
+                    <p>Currency</p><strong>Congolese franc</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="intro-section section-wrap">
+            <div class="section-heading">
+                <p class="eyebrow">WELCOME TO THE CONGO</p>
+                <h2>A country of extraordinary contrasts</h2>
+            </div>
+            <p class="lead">From the energy of its cities to the quiet depth of its forests, the DRC holds an
+                extraordinary
+                variety of people, places, and traditions.</p>
+            <div class="feature-grid">
+                <a class="feature-card" href="cities.html"><img src="images/Kinshasa-city.webp"
+                        alt="Illustration of a lively city skyline" loading="lazy">
+                    <div><span class="card-kicker">PLACES</span>
+                        <h3>Meet the cities</h3>
+                        <p>Discover urban life across the country's regions.</p><span class="text-link">Browse cities
+                            →</span>
+                    </div>
+                </a>
+                <a class="feature-card" href="culture.html"><img src="images/drc-culture.webp"
+                        alt="Illustration of Congolese drums and musical notes" loading="lazy">
+                    <div><span class="card-kicker">HERITAGE</span>
+                        <h3>Experience the culture</h3>
+                        <p>Explore languages, music, food, and traditions.</p><span class="text-link">Explore culture
+                            →</span>
+                    </div>
+                </a>
+                <a class="feature-card" href="explore.html"><img src="images/congo-river.webp"
+                        alt="Illustration of a waterfall in a green landscape" loading="lazy">
+                    <div><span class="card-kicker">NATURE</span>
+                        <h3>Find natural wonders</h3>
+                        <p>Learn about rivers, forests, parks, and wildlife.</p><span class="text-link">See attractions
+                            →</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="visit-band">
+            <div>
+                <p class="eyebrow">YOUR VOICE MATTERS</p>
+                <h2>What would you like to discover?</h2>
+                <p>Share a topic you want this guide to cover next.</p>
+            </div>
+            <form id="feedback-form" class="feedback-form">
+                <label for="visitor-name">Your name</label><input id="visitor-name" name="visitorName"
+                    autocomplete="name" required minlength="2" placeholder="Enter your name">
+                <label for="interest">I'm interested in</label>
+                <select id="interest" name="interest" required>
+                    <option value="">Choose a topic</option>
+                    <option value="Cities and travel">Cities and travel</option>
+                    <option value="Languages">Languages</option>
+                    <option value="Food and music">Food and music</option>
+                    <option value="Nature and wildlife">Nature and wildlife</option>
+                </select>
+                <button class="button button-yellow" type="submit">Send feedback</button>
+                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>
