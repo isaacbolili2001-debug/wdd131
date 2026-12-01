@@ -25,48 +25,44 @@
 
         <nav class="navigation">
             <a href="#">Home</a>
-            <a href="#">Home</a>
-            <a href="#">Home</a>
-            <a href="#">Home</a>
+            <a href="#">Cities and Region</a>
+            <a href="#">Culture and Languages</a>
+            <a href="#">Explore the DRC</a>
         </nav>
     </header>
 
     <main id="main">
-        <section class="hero">
-            <img src="images/congo.webp" alt="Illustrated view of Kinshasa beside the Congo River" fetchpriority="high">
-            <div class="hero-shade"></div>
-            <div class="hero-content">
-                <p class="eyebrow">THE HEART OF CENTRAL AFRICA</p>
-                <h1>Discover the <span>Democratic Republic of the Congo</span></h1>
-                <p class="hero-copy">A land of vibrant cultures, remarkable landscapes, and stories waiting to be
-                    explored.</p>
-                <a class="button button-yellow" href="explore.html">Explore the country <span
-                        aria-hidden="true">→</span></a>
-            </div>
-            <div class="hero-tag">🇨🇩 <span>62+ million hectares of rainforest</span></div>
-        </section>
-        <section class="stats-grid" aria-label="Country facts">
-            <article class="stat-card"><span class="stat-icon">⌖</span>
-                <div>
-                    <p>Capital city</p><strong>Kinshasa</strong>
+        <div class="hero-wrapper">
+            <section class="hero">
+                <img src="images/congo.webp" alt="Illustrated view of Kinshasa beside the Congo River"
+                    fetchpriority="high">
+                <div class="hero-shade"></div>
+                <div class="hero-content">
+                    <p class="eyebrow">THE HEART OF CENTRAL AFRICA</p>
+                    <h1>Discover the <span>Democratic Republic of the Congo</span></h1>
+                    <p class="hero-copy">A land of vibrant cultures, remarkable landscapes, and stories waiting to be
+                        explored.</p>
+                    <a class="button button-yellow" href="explore.html">Explore the country <span
+                            aria-hidden="true">→</span></a>
                 </div>
-            </article>
-            <article class="stat-card"><span class="stat-icon">◈</span>
-                <div>
-                    <p>Land area</p><strong>2.34 million km²</strong>
-                </div>
-            </article>
-            <article class="stat-card"><span class="stat-icon">◎</span>
-                <div>
-                    <p>Official language</p><strong>French</strong>
-                </div>
-            </article>
-            <article class="stat-card"><span class="stat-icon">✦</span>
-                <div>
-                    <p>Currency</p><strong>Congolese franc</strong>
-                </div>
-            </article>
-        </section>
+            </section>
+
+            <aside class="drc-data-card" aria-label="DRC Key Facts and Weather">
+                <h2 class="data-card-header">DRC Overview &amp; Weather <span aria-hidden="true">⛅</span></h2>
+                <ul class="data-list">
+                    <li><strong>Capital City:</strong> Kinshasa</li>
+                    <li><strong>Land Area:</strong> 2.34 million km²</li>
+                    <li><strong>Official Language:</strong> French</li>
+                    <li><strong>Currency:</strong> Congolese franc</li>
+                    <li><strong>Rainforest:</strong> 62+ million hectares</li>
+                    <li><strong>Temperature:</strong> <span id="temp">29</span> °C</li>
+                    <li><strong>Conditions:</strong> Partly cloudy</li>
+                    <li><strong>Wind:</strong> <span id="wind">12</span> km/h</li>
+                    <li><strong>Wind Chill:</strong> <span id="wind-chill">N/A</span></li>
+                </ul>
+            </aside>
+        </div>
+
 
         <section class="intro-section section-wrap">
             <div class="section-heading">
@@ -111,21 +107,36 @@
                 <p>Share a topic you want this guide to cover next.</p>
             </div>
             <form id="feedback-form" class="feedback-form">
-                <label for="visitor-name">Your name</label><input id="visitor-name" name="visitorName"
-                    autocomplete="name" required minlength="2" placeholder="Enter your name">
-                <label for="interest">I'm interested in</label>
-                <select id="interest" name="interest" required>
-                    <option value="">Choose a topic</option>
-                    <option value="Cities and travel">Cities and travel</option>
-                    <option value="Languages">Languages</option>
-                    <option value="Food and music">Food and music</option>
-                    <option value="Nature and wildlife">Nature and wildlife</option>
-                </select>
-                <button class="button button-yellow" type="submit">Send feedback</button>
-                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                <fieldset>
+                    <legend>Topic Suggestion</legend>
+                    <div class="form-group">
+                        <label for="visitor-name">Your name</label>
+                        <input id="visitor-name" name="visitorName" autocomplete="name" required minlength="2"
+                            placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest">I'm interested in</label>
+                        <select id="interest" name="interest" required>
+                            <option value="" disabled selected>Select your interest...</option>
+                        </select>
+                    </div>
+
+                    <button class="button button-yellow" type="submit">Send feedback</button>
+                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                </fieldset>
             </form>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="current-year"></span>Discover the DRC | Education project</p>
+        <div>
+            <a href="references.html">References</a>
+            <a href="siteplan.html">Site Plan</a>
+        </div>
+        <p>Last Modified: <span id="last-modified"></span></p>
+    </footer>
 </body>
 
 </html>
