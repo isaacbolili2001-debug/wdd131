@@ -50,6 +50,7 @@ header {
     gap: 0.35rem;
     flex-direction: column;
     text-align: center;
+
 }
 
 .logo h1 {
@@ -77,6 +78,7 @@ header .logo h1::after {
     margin: 0;
     width: 65px;
     height: auto;
+    border-radius: 14px;
 }
 
 
