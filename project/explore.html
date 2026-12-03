@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore the Democratic Republic of the Congo (DRC) - Discover its vibrant cultures, remarkable landscapes, and fascinating stories. Learn about cities, regions, languages, and natural wonders in this comprehensive guide.">
+    <meta name="author" content="Isaac Bolili Bakambala">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+    <title>Explore &amp; DRC | Explore the Democratic Republic of the Congo</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/drc.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img type="img/svg+xml" src="images/drc-logo.svg" alt="DRC emblem logo" width="48" height="48">
+            <h1>Explore DRC</h1>
+        </div>
+
+        <button id="menu" aria-label="Toggle Navigation" aria-expanded="false"></button>
+
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="cities.html">Cities and Regions</a>
+            <a href="culture.html">Culture and Languages</a>
+            <a href="explore.html" class="active" aria-current="page">Explore the DRC</a>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section class="page-hero city-hero">
+            <img src="images/kiubo.webp" alt="Panoramic view of Kinshasa along the Congo River" fetchpriority="high"
+                width="1600" height="700">
+            <div class="hero-shade"></div>
+            <div class="page-hero-content">
+                <p class="eyebrow">LANDSCAPES &amp; WILDLIFE</p>
+                <h1>Explore the wild <span>heart of Africa</span></h1>
+                <p>Rivers, forests, mountains, and extraordinary biodiversity.</p>
+            </div>
+        </section>
+        <section class="section-wrap page-content">
+            <div class="section-heading">
+                <p class="eyebrow">NATURAL HERITAGE</p>
+                <h2>Places worth knowing</h2>
+                <p>The DRC contains globally important ecosystems. Conservation and responsible tourism are essential to
+                    protecting
+                    them.</p>
+            </div>
+
+            <div class="filter-row" role="group" aria-label="Filter cities by region">
+                <button class="filter-button active" type="button" data-region="All" aria-pressed="true">All</button>
+                <button class="filter-button" type="button" data-region="National Parks of DRC" aria-pressed="false">National Parks of DRC</button>
+                <button class="filter-button" type="button" data-region="The Congo Rainforest" aria-pressed="false">The Congo Rainforest</button>
+                <button class="filter-button" type="button" data-region="Rivers and Waterfalls" aria-pressed="false">Rivers and Waterfalls</button>
+                <button class="filter-button" type="button" data-region="Beautiful Lakes" aria-pressed="false">Beautiful Lakes</button>
+                <button class="filter-button active" type="button" data-region="Mountains and Volcanos" aria-pressed="true">Mountains and Volcanos</button>
+                <button class="filter-button" type="button" data-region="Wildlife and Biodiversity" aria-pressed="false">Wildlife and Biodiversity</button>
+                <button class="filter-button" type="button" data-region="Endangered Species and Conservation" aria-pressed="false">Endangered Species and Conservation</button>
+                <button class="filter-button" type="button" data-region="Ecourism in the DRC" aria-pressed="false">Ecourism in the DRC</button>
+                <button class="filter-button" type="button" data-region="Mineral Resources" aria-pressed="false">Mineral Resources</button>
+            </div>
+
+            <p id="city-count" class="result-count" role="status" aria-live="polite">Showing 4 cities</p>
+
+            <div id="city-grid" class="city-grid">
+            </div>
+
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; <span id="current-year"></span> Discover the DRC | Education project | Isaac Bolili Bakambala</p>
+        <div>
+            <a href="references.html">References</a>
+            <a href="siteplan.html">Site Plan</a>
+        </div>
+        <p>Last Modified: <span id="last-modified"></span></p>
+    </footer>
+</body>
+
+</html>
