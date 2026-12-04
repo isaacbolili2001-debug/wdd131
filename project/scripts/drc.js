@@ -400,8 +400,17 @@ function renderCities(region = "All") {
         : `Showing ${visibleCities.length} ${label} in ${region}`;
 }
 const filterButtons = document.querySelectorAll(".filter-button");
-if (filterButtons.length) {
-    const saveRegion = localStorage.getItem("drc-selected-region") || "All";
+const isCitiesPage = Boolean(
+    document.querySelector('.filter-button[data-region="West"]')
+);
+
+if (isCitiesPage && filterButtons.length) {
+    const validRegions = Array.from(filterButtons, (button) => button.dataset.region);
+    const storedRegion = localStorage.getItem("drc-selected-region");
+    const saveRegion = validRegions.includes(storedRegion) ? storedRegion : "All";
+
+    // Replace an old or invalid saved value so it cannot hide every city.
+    localStorage.setItem("drc-selected-region", saveRegion);
 
     filterButtons.forEach((btn) => {
         const isActive = btn.dataset.region === saveRegion;
@@ -421,11 +430,12 @@ if (filterButtons.length) {
                 btn.classList.toggle("active", isActive);
                 btn.setAttribute("aria-pressed", String(isActive));
             });
+
             renderCities(selectedRegion);
         });
-
     });
 }
+
 
 
 // All about the explore page (10 items per category = 90 items)
