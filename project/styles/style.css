@@ -683,7 +683,7 @@ header .logo p::after {
 
     .logo img {
         width: 52px;
-        height: 52;
+        height: 52px;
     }
 
     #menu {
