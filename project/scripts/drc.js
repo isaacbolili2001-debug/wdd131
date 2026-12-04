@@ -468,15 +468,6 @@ const exploreItems = [
         alt: "Open savanna grasslands of Garamba National Park"
     },
     {
-        title: "Upemba National Park",
-        subtitle: "Haut-Lomami · Lakes & Plains",
-        category: "National Parks of DRC",
-        description: "Southern park featuring grassy plateaus, wetlands, rivers, and seasonal lakes.",
-        meta: "Wetland & Savanna",
-        image: "images/upemba-park.webp",
-        alt: "Plateaus and wetlands of Upemba National Park"
-    },
-    {
         title: "Kundelungu National Park",
         subtitle: "Haut-Katanga · Highland Plateau",
         category: "National Parks of DRC",
