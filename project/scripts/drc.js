@@ -399,7 +399,7 @@ function renderCities(region = "All") {
         ? `Showing all ${visibleCities.length} ${label}`
         : `Showing ${visibleCities.length} ${label} in ${region}`;
 }
-const filterButtons = document.querySelectorAll(".filter-button");
+const filterButtons = document.querySelectorAll(".filter-row .filter-button");
 const isCitiesPage = Boolean(
     document.querySelector('.filter-button[data-region="West"]')
 );
