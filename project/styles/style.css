@@ -675,6 +675,16 @@ header .logo p::after {
     font-weight: 700;
 }
 
+.load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.load-more-wrap [hidden] {
+    display: none;
+}
+
 /*Large screens*/
 @media (min-width: 768px) {
     header {
@@ -765,7 +775,7 @@ header .logo p::after {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .city-grid{
+    .city-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }

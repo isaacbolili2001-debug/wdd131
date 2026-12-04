@@ -400,34 +400,46 @@ function renderCities(region = "All") {
         : `Showing ${visibleCities.length} ${label} in ${region}`;
 }
 const filterButtons = document.querySelectorAll(".filter-button");
-if (filterButtons.length) {
-    const saveRegion = localStorage.getItem("drc-selected-region") || "All";
+const isCitiesPage = Boolean(
+    document.querySelector('.filter-button[data-region="West"]')
+);
 
-    filterButtons.forEach((btn) => {
-        const isActive = btn.dataset.region === saveRegion;
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-pressed", String(isActive));
+if (isCitiesPage && filterButtons.length) {
+    const validRegions = Array.from(
+        filterButtons,
+        (button) => button.dataset.region
+    );
+
+    const storedRegion = localStorage.getItem("drc-selected-region");
+    const savedRegion = validRegions.includes(storedRegion)
+        ? storedRegion
+        : "All";
+
+    localStorage.setItem("drc-selected-region", savedRegion);
+
+    filterButtons.forEach((button) => {
+        const isActive = button.dataset.region === savedRegion;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
     });
 
-    renderCities(saveRegion);
+    renderCities(savedRegion);
 
     filterButtons.forEach((button) => {
         button.addEventListener("click", () => {
             const selectedRegion = button.dataset.region;
             localStorage.setItem("drc-selected-region", selectedRegion);
 
-            filterButtons.forEach((btn) => {
-                const isActive = btn === button;
-                btn.classList.toggle("active", isActive);
-                btn.setAttribute("aria-pressed", String(isActive));
+            filterButtons.forEach((filterButton) => {
+                const isActive = filterButton === button;
+                filterButton.classList.toggle("active", isActive);
+                filterButton.setAttribute("aria-pressed", String(isActive));
             });
+
             renderCities(selectedRegion);
         });
-
     });
 }
-
-
 // All about the explore page (10 items per category = 90 items)
 const exploreItems = [
     // 1. National Parks of DRC (10)
@@ -1250,32 +1262,72 @@ const exploreItems = [
     }
 ];
 
-function renderExplore(category = "All") {
+const EXPLORE_BATCH_SIZE = 10;
+let currentExploreCategory = "All";
+let renderedExploreCount = 0;
+
+function renderExplore(category = "All", append = false) {
     const grid = document.querySelector("#city-grid");
     const count = document.querySelector("#city-count");
+    const loadMoreButton = document.querySelector("#load-more");
+
     if (!grid || !count) return;
 
-    const visibleItems = category === "All"
-        ? exploreItems
-        : exploreItems.filter((item) => item.category === category);
+    if (!append) {
+        currentExploreCategory = category;
+        renderedExploreCount = 0;
+        grid.innerHTML = "";
+    }
 
-    grid.innerHTML = visibleItems.map((item, index) => `
-    <article class="city-card">
-      <img src="${item.image}" alt="${item.alt}" width="600" height="450"${index > 1 ? ' loading="lazy"' : ""}>
-      <div class="city-card-body">
-        <span class="card-kicker">${item.category.toUpperCase()}</span>
-        <h3>${item.title}</h3>
-        <p class="city-province">${item.subtitle}</p>
-        <p>${item.description}</p>
-        <span class="city-population">${item.meta}</span>
-      </div>
-    </article>
-  `).join("");
+    const visibleItems = currentExploreCategory === "All"
+        ? exploreItems
+        : exploreItems.filter(
+            (item) => item.category === currentExploreCategory
+        );
+
+    const startIndex = renderedExploreCount;
+    const nextItems = visibleItems.slice(
+        startIndex,
+        startIndex + EXPLORE_BATCH_SIZE
+    );
+
+    grid.insertAdjacentHTML("beforeend", nextItems.map((item, index) => {
+        const itemIndex = startIndex + index;
+
+        return `
+            <article class="city-card">
+                <img src="${item.image}" alt="${item.alt}"
+                    width="600" height="450"
+                    ${itemIndex > 1 ? 'loading="lazy"' : ""}>
+                <div class="city-card-body">
+                    <span class="card-kicker">${item.category.toUpperCase()}</span>
+                    <h3>${item.title}</h3>
+                    <p class="city-province">${item.subtitle}</p>
+                    <p>${item.description}</p>
+                    <span class="city-population">${item.meta}</span>
+                </div>
+            </article>
+        `;
+    }).join(""));
+
+    renderedExploreCount += nextItems.length;
 
     const noun = visibleItems.length === 1 ? "topic" : "topics";
-    count.textContent = category === "All"
-        ? `Showing all ${visibleItems.length} ${noun}`
-        : `Showing ${visibleItems.length} ${noun} in ${category}`;
+    count.textContent = currentExploreCategory === "All"
+        ? `Showing ${renderedExploreCount} of ${visibleItems.length} ${noun}`
+        : `Showing ${renderedExploreCount} of ${visibleItems.length} ${noun} in ${currentExploreCategory}`;
+
+    if (loadMoreButton) {
+        loadMoreButton.hidden = renderedExploreCount >= visibleItems.length;
+    }
+}
+
+const loadMoreButton = document.querySelector("#load-more");
+
+if (loadMoreButton) {
+    loadMoreButton.addEventListener("click", () => {
+        renderExplore(currentExploreCategory, true);
+    });
 }
 
 const isExplorePage = Boolean(document.querySelector('[data-region="National Parks of DRC"]'));

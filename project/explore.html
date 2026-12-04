@@ -59,13 +59,18 @@
                 <button class="filter-button active" type="button" data-region="Mountains and Volcanos" aria-pressed="true">Mountains and Volcanos</button>
                 <button class="filter-button" type="button" data-region="Wildlife and Biodiversity" aria-pressed="false">Wildlife and Biodiversity</button>
                 <button class="filter-button" type="button" data-region="Endangered Species and Conservation" aria-pressed="false">Endangered Species and Conservation</button>
-                <button class="filter-button" type="button" data-region="Ecourism in the DRC" aria-pressed="false">Ecourism in the DRC</button>
+                <button class="filter-button" type="button" data-region="Ecotourism in the DRC" aria-pressed="false">Ecotourism in the DRC</button>
                 <button class="filter-button" type="button" data-region="Mineral Resources" aria-pressed="false">Mineral Resources</button>
             </div>
 
             <p id="city-count" class="result-count" role="status" aria-live="polite">Showing 4 cities</p>
 
-            <div id="city-grid" class="city-grid">
+            <div id="city-grid" class="city-grid"></div>
+            
+            <div class="load-more-wrap">
+                <button id="load-more" class="filter-button" type="button" aria-controls="city-grid" hidden>
+                    Load more topics
+                </button>
             </div>
 
         </section>
